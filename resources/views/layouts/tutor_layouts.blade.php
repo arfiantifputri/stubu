@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy - Tutor</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-orange-600">
+    <div class="flex h-screen">
+        <!-- SIDEBAR -->
+        <div class="w-1/4 bg-yellow-100 p-8 shadow-lg">
+            <h1 class="text-2xl font-bold mb-8">{{ Auth::user()->nama }}</h1>
+            <nav>
+                <ul>
+                    <li class="mb-4">
+                        <a href="{{ route('tutor.dashboard') }}" class="flex items-center text-gray-700 hover:text-orange-500">
+                            <span class="mr-2">🏠</span> Dashboard
+                        </a>
+                    </li>
+                    <li class="mb-4">
+                        <a href="{{ route('tutor.profile') }}" class="flex items-center text-gray-700 hover:text-orange-500">
+                            <span class="mr-2">👤</span> Profil
+                        </a>
+                    </li>
+                    <li class="mb-4">
+                        <a href="{{ route('tutor.classes') }}" class="flex items-center text-gray-700 hover:text-orange-500">
+                            <span class="mr-2">🧑‍🏫</span> Kelas
+                        </a>
+                    </li>
+                    <li class="mb-4">
+                        <a href="{{ route('tutor.materials') }}" class="flex items-center text-gray-700 hover:text-orange-500">
+                            <span class="mr-2">📚</span> Materi
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 p-10 overflow-auto">
+            <!-- HEADER -->
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-black text-3xl font-bold">STUDY BUDDY</h1>
+                <div class="flex items-center space-x-4">
+                    <span class="text-black">Halo, {{ Auth::user()->nama }}</span>
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" 
+                            class="bg-red-500 hover:bg-red-600 px-4 py-1 rounded text-black transition">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="bg-orange-800 p-8 rounded-lg shadow-xl text-black">
+                @yield('content')
+            </div>
+        </div>
+    </div>
+</body>
+</html>
